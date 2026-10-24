@@ -481,25 +481,43 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 .treat__head { position: sticky; top: calc(var(--header-h) + 3rem); }
 .treat__head p { max-width: 30ch; margin: 1.75rem 0 0; font-size: 1.05rem; }
 
-.trow {
+.treat__list {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  --treat-sticky-offset: calc(var(--header-h) + 3rem);
+}
+
+.trow {
+  position: sticky;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem clamp(1rem, 2.4vw, 2rem);
-  padding-block: clamp(1.9rem, 7vh, 4.2rem);
+  padding-block: clamp(2.6rem, 10vh, 5.6rem);
+  padding-inline: clamp(1.5rem, 5vw, 3rem);
+  background: var(--navy-deep);
+  border: none;
+  border-radius: clamp(24px, 6vw, 36px);
+  box-shadow: 0 -40px 80px -50px rgba(8, 12, 40, 1);
+  isolation: isolate;
+  overflow: hidden;
 }
+.trow:last-child {
+  border: none;
+}
+
+.treat__list .trow:nth-child(1) { top: var(--treat-sticky-offset); z-index: 5; margin-top: 0; }
+.treat__list .trow:nth-child(2) { top: calc(var(--treat-sticky-offset) + 0.2rem); z-index: 6; margin-top: -0.2rem; }
+.treat__list .trow:nth-child(3) { top: calc(var(--treat-sticky-offset) + 0.4rem); z-index: 7; margin-top: -0.4rem; }
+.treat__list .trow:nth-child(4) { top: calc(var(--treat-sticky-offset) + 0.6rem); z-index: 8; margin-top: -0.6rem; }
+.treat__list .trow:nth-child(5) { top: calc(var(--treat-sticky-offset) + 0.8rem); z-index: 9; margin-top: -0.8rem; }
+
 .trow::before,
 .trow:last-child::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.3);
-  transform-origin: left;
+  display: none;
 }
-.trow::before { top: 0; }
-.trow:last-child::after { bottom: 0; }
 
 .trow__icon {
   display: grid;
@@ -539,6 +557,10 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 .m .trow__icon {
   opacity: calc(0.3 + 0.7 * var(--a, 0));
   transform: translate3d(calc((1 - var(--a, 0)) * -18px), 0, 0);
+}
+
+.treat__list .trow {
+  box-shadow: 0 -30px 70px -40px rgba(8, 12, 40, 1);
 }
 
 /* 9. Formas de atendimento ------------------------------------------------ */
@@ -801,6 +823,19 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 
   .treat__grid { grid-template-columns: 1fr; }
   .treat__head { position: static; }
+  .treat__list {
+    --treat-sticky-offset: 0px;
+  }
+  .treat__list .trow {
+    position: static;
+    top: auto;
+    margin-top: 0;
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
   .m .trow__text,
   .m .trow__icon {
     opacity: calc(0.6 + 0.4 * var(--a, 0));
