@@ -705,13 +705,41 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 }
 .site-footer li + li { margin-top: 0.75rem; }
 .site-footer li { font-size: 0.95rem; color: #dfe4f6; }
-.site-footer a { color: #dfe4f6; text-decoration: none; }
-.site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.site-footer a {
+  position: relative;
+  color: #dfe4f6;
+  text-decoration: none;
+}
+.site-footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #fff;
+}
+.site-footer a:hover::after,
+.site-footer a:focus-visible::after {
+  transform: scaleX(1);
+}
 .site-footer a:focus-visible { outline-color: #fff; }
 .site-footer__social { display: inline-flex; align-items: center; gap: 0.6rem; }
 .site-footer__social .icon { width: 1.4em; height: 1.4em; }
 
 .site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.8rem;
@@ -879,7 +907,12 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
   .site-footer__brand p { margin-top: 1.2rem; max-width: 100%; }
   .site-footer__title { margin-bottom: 0.9rem; }
   .site-footer li + li { margin-top: 0.6rem; }
-  .site-footer__bottom { font-size: 0.78rem; }
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
 }
 
 @media (max-width: 359px) {
