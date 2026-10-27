@@ -115,4 +115,75 @@
   /* 5. ANO DO RODAPÉ ----------------------------------------------------- */
   const year = document.getElementById('ano');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* 6. CARROSSEL DE FOTOS DAS UNIDADES ----------------------------------- */
+  document.querySelectorAll('.gallery').forEach((gallery) => {
+    const track = gallery.querySelector('.gallery__track');
+    const slides = gallery.querySelectorAll('.gallery__slide');
+    const btnPrev = gallery.querySelector('.gallery__btn--prev');
+    const btnNext = gallery.querySelector('.gallery__btn--next');
+    const currentEl = gallery.querySelector('.gallery__current');
+    const labelEl = gallery.querySelector('.gallery__label');
+    const total = slides.length;
+
+    // Labels from data attribute
+    let labels = [];
+    try {
+      labels = JSON.parse(gallery.dataset.labels || '[]');
+    } catch (e) {
+      labels = [];
+    }
+
+    let current = 0;
+
+    const update = () => {
+      track.style.transform = `translateX(-${current * 100}%)`;
+      if (currentEl) currentEl.textContent = String(current + 1).padStart(2, '0');
+      if (labelEl && labels[current]) labelEl.textContent = labels[current];
+
+      // Update aria labels
+      slides.forEach((slide, i) => {
+        slide.setAttribute('aria-hidden', i !== current ? 'true' : 'false');
+      });
+    };
+
+    const go = (dir) => {
+      current = (current + dir + total) % total;
+      update();
+    };
+
+    if (btnPrev) btnPrev.addEventListener('click', () => go(-1));
+    if (btnNext) btnNext.addEventListener('click', () => go(1));
+
+    // Suporte a swipe (touch)
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+
+    gallery.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      dragging = true;
+    }, { passive: true });
+
+    gallery.addEventListener('touchend', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      // Only trigger if horizontal swipe is dominant and meaningful
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        go(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Keyboard support inside gallery
+    gallery.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    });
+
+    // Initialize
+    update();
+  });
 })();

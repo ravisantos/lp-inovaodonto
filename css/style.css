@@ -598,19 +598,121 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 }
 .units__head p { max-width: 32ch; margin: 0; font-size: 1.05rem; }
 
-.units__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 6vw, 6rem);
+/* Lista de unidades (vertical) */
+.units__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5rem);
 }
-.unit { position: relative; padding-top: clamp(1.75rem, 3vw, 2.5rem); }
-.unit__rule {
+
+/* Card de cada unidade */
+.unit-card {
+  position: relative;
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+.unit-card__rule {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
   background: var(--navy);
 }
+.unit-card__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.unit-card--reverse .unit-card__inner {
+  direction: rtl;
+}
+.unit-card--reverse .unit-card__inner > * {
+  direction: ltr;
+}
+
+/* Gallery (carrossel de fotos) */
+.unit-card__gallery {
+  --clip-r: var(--radius-lg);
+}
+.gallery {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--stone);
+}
+.gallery__track {
+  display: flex;
+  transition: transform 0.55s var(--ease);
+}
+.gallery__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.gallery__slide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.gallery__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.25rem 0;
+}
+.gallery__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.gallery__current {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy);
+}
+.gallery__sep {
+  font-weight: 300;
+  color: var(--gray);
+}
+.gallery__label {
+  margin-left: 0.6rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.gallery__nav {
+  display: flex;
+  gap: 0.5rem;
+}
+.gallery__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--navy);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+.gallery__btn:hover,
+.gallery__btn:focus-visible {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.gallery__btn:active {
+  transform: scale(0.92);
+}
+
+/* Info da unidade */
+.unit-card__info {
+  padding-top: 0.5rem;
+}
 .unit__kind { margin: 0; font-size: 1.3rem; font-weight: 200; letter-spacing: -0.01em; color: var(--gray); }
+.unit-card__info h3,
 .unit h3 {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   font-size: clamp(2.5rem, 5vw, 4.2rem);
@@ -860,7 +962,9 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
   .cov h2 { max-width: 16ch; }
 
   .units__head { grid-template-columns: 1fr; }
-  .units__grid { grid-template-columns: 1fr; }
+  .unit-card__inner { grid-template-columns: 1fr; }
+  .unit-card--reverse .unit-card__inner { direction: ltr; }
+  .unit-card__gallery { max-width: 100%; }
 
   .cta__grid { grid-template-columns: 1fr; }
 

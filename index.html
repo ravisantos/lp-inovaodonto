@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -319,58 +319,136 @@
           <p data-reveal="rise" style="--d:4">Escolha a unidade mais próxima e fale com nossa equipe.</p>
         </div>
 
-        <div class="units__grid">
-          <article class="unit" aria-labelledby="unit-mariana">
-            <span class="unit__rule" data-reveal="line"></span>
-            <p class="unit__kind" data-reveal="rise">Unidade</p>
-            <h3 id="unit-mariana" data-reveal="rise" style="--d:1">Mariana</h3>
-            <dl class="unit__info" data-reveal="rise" style="--d:2">
-              <div>
-                <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Endereço</dt>
-                <dd>Praça Juscelino Kubitschek, 122 — Centro</dd>
+        <div class="units__list">
+
+          <!-- MARIANA -->
+          <article class="unit-card" aria-labelledby="unit-mariana">
+            <span class="unit-card__rule" data-reveal="line"></span>
+            <div class="unit-card__inner">
+
+              <div class="unit-card__gallery" data-reveal="clip">
+                <div class="gallery" aria-roledescription="carrossel" aria-label="Fotos da unidade Mariana" data-labels='["Fachada","Recepção","Sala de espera"]'>
+                  <div class="gallery__track">
+                    <div class="gallery__slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+                      <img src="assets/images/units/mariana-fachada.png" alt="Fachada da unidade Mariana com letreiro Inova Odonto" loading="lazy" width="800" height="600">
+                    </div>
+                    <div class="gallery__slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+                      <img src="assets/images/units/mariana-recepcao.png" alt="Recepção da unidade Mariana com balcão e poltronas" loading="lazy" width="800" height="600">
+                    </div>
+                    <div class="gallery__slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+                      <img src="assets/images/units/mariana-espera.png" alt="Sala de espera da unidade Mariana com poltronas e jardim vertical" loading="lazy" width="800" height="600">
+                    </div>
+                  </div>
+                  <div class="gallery__footer">
+                    <div class="gallery__counter">
+                      <span class="gallery__current">01</span>
+                      <span class="gallery__sep">/ 03</span>
+                      <span class="gallery__label">Fachada</span>
+                    </div>
+                    <div class="gallery__nav">
+                      <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Foto anterior">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                      </button>
+                      <button class="gallery__btn gallery__btn--next" type="button" aria-label="Próxima foto">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div>
-                <dt><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Contatos</dt>
-                <dd>
-                  <a href="tel:+5531996303040">(31) 99630-3040</a><span class="unit__tag">WhatsApp</span><br>
-                  <a href="tel:+553135606936">(31) 3560-6936</a><span class="unit__tag">Telefone</span>
-                </dd>
+
+              <div class="unit-card__info">
+                <p class="unit__kind" data-reveal="rise">Unidade</p>
+                <h3 id="unit-mariana" data-reveal="rise" style="--d:1">Mariana</h3>
+                <dl class="unit__info" data-reveal="rise" style="--d:2">
+                  <div>
+                    <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Endereço</dt>
+                    <dd>Praça Juscelino Kubitschek, 122 — Centro</dd>
+                  </div>
+                  <div>
+                    <dt><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Contatos</dt>
+                    <dd>
+                      <a href="tel:+5531996303040">(31) 99630-3040</a><span class="unit__tag">WhatsApp</span><br>
+                      <a href="tel:+553135606936">(31) 3560-6936</a><span class="unit__tag">Telefone</span>
+                    </dd>
+                  </div>
+                </dl>
+                <div class="unit__actions" data-reveal="rise" style="--d:3">
+                  <a class="btn btn--primary btn--sm" href="#contato" data-whatsapp="mariana">
+                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                    Chamar no WhatsApp
+                  </a>
+                  <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+Juscelino+Kubitschek%2C+122%2C+Centro%2C+Mariana+MG" target="_blank" rel="noopener noreferrer">Ver no mapa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (Mariana, abre em nova aba)</span></a>
+                </div>
               </div>
-            </dl>
-            <div class="unit__actions" data-reveal="rise" style="--d:3">
-              <a class="btn btn--primary btn--sm" href="#contato" data-whatsapp="mariana">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                Chamar no WhatsApp
-              </a>
-              <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+Juscelino+Kubitschek%2C+122%2C+Centro%2C+Mariana+MG" target="_blank" rel="noopener noreferrer">Ver no mapa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (Mariana, abre em nova aba)</span></a>
+
             </div>
           </article>
 
-          <article class="unit" aria-labelledby="unit-ouro-preto">
-            <span class="unit__rule" data-reveal="line" style="--d:2"></span>
-            <p class="unit__kind" data-reveal="rise" style="--d:2">Unidade</p>
-            <h3 id="unit-ouro-preto" data-reveal="rise" style="--d:3">Ouro Preto</h3>
-            <dl class="unit__info" data-reveal="rise" style="--d:4">
-              <div>
-                <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Endereço</dt>
-                <dd>Rua João Pedro da Silva, 385 — Bauxita<br><span class="unit__ref">Ao lado da Academia Equilibrium</span></dd>
+          <!-- OURO PRETO -->
+          <article class="unit-card unit-card--reverse" aria-labelledby="unit-ouro-preto">
+            <span class="unit-card__rule" data-reveal="line" style="--d:2"></span>
+            <div class="unit-card__inner">
+
+              <div class="unit-card__info">
+                <p class="unit__kind" data-reveal="rise" style="--d:2">Unidade</p>
+                <h3 id="unit-ouro-preto" data-reveal="rise" style="--d:3">Ouro Preto</h3>
+                <dl class="unit__info" data-reveal="rise" style="--d:4">
+                  <div>
+                    <dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Endereço</dt>
+                    <dd>Rua João Pedro da Silva, 385 — Bauxita<br><span class="unit__ref">Ao lado da Academia Equilibrium</span></dd>
+                  </div>
+                  <div>
+                    <dt><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Contatos</dt>
+                    <dd>
+                      <a href="tel:+5531989430141">(31) 98943-0141</a><span class="unit__tag">WhatsApp</span><br>
+                      <a href="tel:+553133509120">(31) 3350-9120</a><span class="unit__tag">Telefone</span>
+                    </dd>
+                  </div>
+                </dl>
+                <div class="unit__actions" data-reveal="rise" style="--d:5">
+                  <a class="btn btn--primary btn--sm" href="#contato" data-whatsapp="ouro-preto">
+                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                    Chamar no WhatsApp
+                  </a>
+                  <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jo%C3%A3o+Pedro+da+Silva%2C+385%2C+Bauxita%2C+Ouro+Preto+MG" target="_blank" rel="noopener noreferrer">Ver no mapa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (Ouro Preto, abre em nova aba)</span></a>
+                </div>
               </div>
-              <div>
-                <dt><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Contatos</dt>
-                <dd>
-                  <a href="tel:+5531989430141">(31) 98943-0141</a><span class="unit__tag">WhatsApp</span><br>
-                  <a href="tel:+553133509120">(31) 3350-9120</a><span class="unit__tag">Telefone</span>
-                </dd>
+
+              <div class="unit-card__gallery" data-reveal="clip">
+                <div class="gallery" aria-roledescription="carrossel" aria-label="Fotos da unidade Ouro Preto" data-labels='["Fachada","Consultório","Recepção"]'>
+                  <div class="gallery__track">
+                    <div class="gallery__slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+                      <img src="assets/images/units/ouro-preto-fachada.png" alt="Fachada da unidade Ouro Preto com letreiro Inova Odonto" loading="lazy" width="800" height="600">
+                    </div>
+                    <div class="gallery__slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+                      <img src="assets/images/units/ouro-preto-consultorio.png" alt="Consultório odontológico da unidade Ouro Preto" loading="lazy" width="800" height="600">
+                    </div>
+                    <div class="gallery__slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+                      <img src="assets/images/units/ouro-preto-recepcao.png" alt="Recepção e sala de espera da unidade Ouro Preto" loading="lazy" width="800" height="600">
+                    </div>
+                  </div>
+                  <div class="gallery__footer">
+                    <div class="gallery__counter">
+                      <span class="gallery__current">01</span>
+                      <span class="gallery__sep">/ 03</span>
+                      <span class="gallery__label">Fachada</span>
+                    </div>
+                    <div class="gallery__nav">
+                      <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Foto anterior">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                      </button>
+                      <button class="gallery__btn gallery__btn--next" type="button" aria-label="Próxima foto">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </dl>
-            <div class="unit__actions" data-reveal="rise" style="--d:5">
-              <a class="btn btn--primary btn--sm" href="#contato" data-whatsapp="ouro-preto">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                Chamar no WhatsApp
-              </a>
-              <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jo%C3%A3o+Pedro+da+Silva%2C+385%2C+Bauxita%2C+Ouro+Preto+MG" target="_blank" rel="noopener noreferrer">Ver no mapa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (Ouro Preto, abre em nova aba)</span></a>
+
             </div>
           </article>
+
         </div>
       </div>
     </section>
