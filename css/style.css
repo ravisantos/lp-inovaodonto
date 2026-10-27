@@ -888,7 +888,7 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
 .float-wa {
   position: fixed;
   right: clamp(18px, 3.5vw, 28px);
-  bottom: clamp(18px, 3.5vw, 28px);
+  bottom: calc(clamp(32px, 4.5vw, 48px) + env(safe-area-inset-bottom, 0px));
   z-index: 99;
   font-family: var(--font);
 }
@@ -1225,6 +1225,7 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
     border-bottom: 1px solid rgba(217, 212, 201, 0.6);
   }
   .nav__list a::after { display: none; }
+  .nav__list li:last-child a { border-bottom: none; }
   .nav__cta {
     width: 100%;
     min-height: 50px;
@@ -1350,7 +1351,7 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
   }
 
   /* Botão Flutuante de WhatsApp Mobile */
-  .float-wa { right: 16px; bottom: 18px; }
+  .float-wa { right: 18px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
   .float-wa__btn { width: 54px; height: 54px; }
   .float-wa__icon--wa { width: 28px; height: 28px; }
   .float-wa__popover { width: 290px; bottom: calc(100% + 12px); right: 0; }
