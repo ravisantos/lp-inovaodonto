@@ -122,26 +122,15 @@
     const slides = gallery.querySelectorAll('.gallery__slide');
     const btnPrev = gallery.querySelector('.gallery__btn--prev');
     const btnNext = gallery.querySelector('.gallery__btn--next');
-    const currentEl = gallery.querySelector('.gallery__current');
-    const labelEl = gallery.querySelector('.gallery__label');
     const total = slides.length;
 
-    // Labels from data attribute
-    let labels = [];
-    try {
-      labels = JSON.parse(gallery.dataset.labels || '[]');
-    } catch (e) {
-      labels = [];
-    }
+    if (!track || total <= 1) return;
 
     let current = 0;
 
     const update = () => {
       track.style.transform = `translateX(-${current * 100}%)`;
-      if (currentEl) currentEl.textContent = String(current + 1).padStart(2, '0');
-      if (labelEl && labels[current]) labelEl.textContent = labels[current];
 
-      // Update aria labels
       slides.forEach((slide, i) => {
         slide.setAttribute('aria-hidden', i !== current ? 'true' : 'false');
       });
@@ -155,7 +144,7 @@
     if (btnPrev) btnPrev.addEventListener('click', () => go(-1));
     if (btnNext) btnNext.addEventListener('click', () => go(1));
 
-    // Suporte a swipe (touch)
+    // Suporte a swipe (touch em dispositivos móveis)
     let startX = 0;
     let startY = 0;
     let dragging = false;
@@ -171,19 +160,18 @@
       dragging = false;
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
-      // Only trigger if horizontal swipe is dominant and meaningful
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
         go(dx < 0 ? 1 : -1);
       }
     }, { passive: true });
 
-    // Keyboard support inside gallery
+    // Navegação por teclado quando o foco estiver na galeria
     gallery.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
     });
 
-    // Initialize
+    // Inicializa
     update();
   });
 })();

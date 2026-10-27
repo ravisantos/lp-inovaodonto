@@ -638,6 +638,7 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--stone);
+  direction: ltr;
 }
 .gallery__track {
   display: flex;
@@ -652,59 +653,52 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-.gallery__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0.25rem 0;
-}
-.gallery__counter {
-  display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-  color: var(--text-soft);
-}
-.gallery__current {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--navy);
-}
-.gallery__sep {
-  font-weight: 300;
-  color: var(--gray);
-}
-.gallery__label {
-  margin-left: 0.6rem;
-  font-weight: 500;
-  color: var(--text);
-}
-.gallery__nav {
-  display: flex;
-  gap: 0.5rem;
-}
+
+/* Botões laterais sobre a foto */
 .gallery__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   color: var(--navy);
-  background: transparent;
-  border: 1px solid var(--line);
+  background: rgba(244, 242, 237, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 50%;
   cursor: pointer;
-  transition: background-color 0.3s var(--ease), color 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+  box-shadow: 0 6px 20px -3px rgba(13, 18, 51, 0.28);
+  transition: background-color 0.25s var(--ease), color 0.25s, border-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+@supports (backdrop-filter: blur(8px)) {
+  .gallery__btn {
+    background: rgba(244, 242, 237, 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+.gallery__btn--prev {
+  left: clamp(10px, 2.5vw, 18px);
+}
+.gallery__btn--next {
+  right: clamp(10px, 2.5vw, 18px);
 }
 .gallery__btn:hover,
 .gallery__btn:focus-visible {
   background: var(--navy);
   color: #fff;
   border-color: var(--navy);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 8px 24px -4px rgba(13, 18, 51, 0.42);
 }
 .gallery__btn:active {
-  transform: scale(0.92);
+  transform: translateY(-50%) scale(0.94);
 }
 
 /* Info da unidade */
@@ -1062,9 +1056,17 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
   .units { padding-block: clamp(56px, 14vw, 84px); }
   .units__head { margin-bottom: clamp(2rem, 10vw, 3rem); gap: 1rem; }
   .units__head p { font-size: 1rem; max-width: 100%; }
-  .units__grid { gap: clamp(2.2rem, 12vw, 3.2rem); }
-  .unit { padding-top: clamp(1.4rem, 7vw, 2rem); }
+  .units__list { gap: clamp(2.2rem, 12vw, 3.2rem); }
+  .unit-card { padding-top: clamp(1.4rem, 7vw, 2rem); }
+  .unit-card__inner { grid-template-columns: 1fr; gap: clamp(1.4rem, 7vw, 1.8rem); }
+  .unit-card--reverse .unit-card__inner { direction: ltr; }
+  .gallery { border-radius: clamp(16px, 6vw, 22px); }
+  .gallery__slide img { aspect-ratio: 16 / 11; }
+  .gallery__btn { width: 38px; height: 38px; }
+  .gallery__btn--prev { left: 10px; }
+  .gallery__btn--next { right: 10px; }
   .unit__kind { font-size: 1.1rem; }
+  .unit-card__info h3,
   .unit h3 { font-size: clamp(2.2rem, 11vw, 3.2rem); margin-bottom: 1.4rem; }
   .unit__info { margin-bottom: 1.6rem; }
   .unit__info > div + div { margin-top: 1.2rem; }
