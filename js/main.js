@@ -174,4 +174,51 @@
     // Inicializa
     update();
   });
+
+  /* 7. BOTÃO FLUTUANTE DE WHATSAPP COM SELEÇÃO DE UNIDADE --------------- */
+  const floatWa = document.getElementById('float-wa');
+  if (floatWa) {
+    const btn = floatWa.querySelector('.float-wa__btn');
+    const popover = floatWa.querySelector('.float-wa__popover');
+    const closeBtn = floatWa.querySelector('.float-wa__close');
+
+    const setOpen = (open) => {
+      floatWa.classList.toggle('is-open', open);
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (popover) popover.setAttribute('aria-hidden', String(!open));
+    };
+
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!floatWa.classList.contains('is-open'));
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(false);
+      });
+    }
+
+    floatWa.querySelectorAll('.float-wa__item').forEach((item) => {
+      item.addEventListener('click', () => {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!floatWa.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && floatWa.classList.contains('is-open')) {
+        setOpen(false);
+        if (btn) btn.focus();
+      }
+    });
+  }
 })();
