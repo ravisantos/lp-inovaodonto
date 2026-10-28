@@ -1239,8 +1239,21 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
     gap: 2.5rem;
   }
   .hero__media {
-    max-width: 440px;
-    margin: 1.5rem auto 0;
+    order: -1;
+    max-width: 380px;
+    margin: 0.5rem auto 2.25rem;
+  }
+  .hero__copy {
+    order: 1;
+  }
+  .hero__outline {
+    inset: 30px -14px -24px 38px;
+    border-radius: 10px;
+  }
+  .hero__frame {
+    --clip-r: clamp(130px, 25vw, 200px) 12px 12px 12px;
+    border-radius: var(--clip-r);
+    aspect-ratio: 5 / 6;
   }
   .hero .lead {
     max-width: 100%;
@@ -1419,19 +1432,23 @@ h3 { font-size: 1.5rem; line-height: 1.15; }
     font-size: 0.92rem;
   }
   .hero__media {
-    max-width: 100%;
-    margin-top: 0.5rem;
+    order: -1;
+    max-width: min(88%, 340px);
+    margin: 0.5rem auto 2.25rem;
+  }
+  .hero__copy {
+    order: 1;
   }
   .hero__outline {
-    inset: 12px 0px -10px 12px;
-    border-radius: 20px;
-    border: 1.5px solid rgba(31, 76, 170, 0.35);
+    inset: 24px -8px -20px 28px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(31, 76, 170, 0.45);
   }
   .hero__frame {
-    --clip-r: 24px;
-    border-radius: 24px;
-    aspect-ratio: 4 / 3.6;
-    box-shadow: 0 16px 36px -12px rgba(13, 18, 51, 0.2);
+    --clip-r: clamp(110px, 32vw, 170px) 10px 10px 10px;
+    border-radius: var(--clip-r);
+    aspect-ratio: 5 / 6;
+    box-shadow: 0 20px 44px -14px rgba(13, 18, 51, 0.22);
   }
 
   /* Sobre */
